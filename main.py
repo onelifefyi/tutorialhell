@@ -10,6 +10,7 @@ all_todos = [
     {"todo_id": 5, "todo_name": "Meditate", "todo_desc": "Deep breath 5 mins"}
 ]
 
+# GET: to read
 @app.get("/")
 def index():
     return {"message": "Hello World"}
@@ -39,7 +40,7 @@ def get_todos(first_n: int = None):
             return all_todos
 
 
-
+# POST: to add
 @app.post("/todos")
 def create_todo(todo: dict):
     new_todo_id = max([todo["todo_id"] for todo in all_todos]) + 1
@@ -54,6 +55,7 @@ def create_todo(todo: dict):
     return new_todo
 
 
+# PUT: to update
 @app.put("/todos/{todo_id}")
 def update_todo(todo_id: int, updated_todo: dict):
     for todo in all_todos:
@@ -61,4 +63,14 @@ def update_todo(todo_id: int, updated_todo: dict):
             todo["todo_id"] = updated_todo["todo_id"]
             todo["todo_name"] = updated_todo["todo_name"]
             todo["todo_desc"] = updated_todo["todo_desc"]
-    return {"message": "updated todo"}
+            return {"message": "updated todo"}
+    return {"message": "Error"}
+
+# DELETE: to delete
+@app.delete("/todos/{todo_id}")
+def delete_todo(todo_id: int):
+    for index, todo in enumerate(all_todos):
+        if todo["todo_id"] == todo_id:
+            all_todos.pop(index)
+            return {"message": "delete success"}
+    return {"message": "error"}
