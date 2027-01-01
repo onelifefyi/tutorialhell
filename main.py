@@ -37,3 +37,18 @@ def get_todos(first_n: int = None):
             return all_todos[:first_n]
         else:
             return all_todos
+
+
+
+@app.post("/todos")
+def create_todo(todo: dict):
+    new_todo_id = max([todo["todo_id"] for todo in all_todos]) + 1
+
+    new_todo = {
+        "todo_id": new_todo_id,
+        "todo_name": todo["todo_name"],
+        "todo_desc": todo["todo_desc"]
+    }
+
+    all_todos.append(new_todo)
+    return {"message": "New task added"}
